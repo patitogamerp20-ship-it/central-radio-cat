@@ -1,0 +1,50 @@
+
+name: Build CENTRAL RADIO CAT
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: macos-14
+            name: macOS
+          - os: windows-latest
+            name: Windows
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Compilar aplicación
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            npm run build:win
+          else
+            npm run build:mac
+          fi
+        shell: bash
+
+      - name: Guardar instaladores
+        uses: actions/upload-artifact@v4
+        with:
+          name: central-radio-cat-${{ matrix.name }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 7
