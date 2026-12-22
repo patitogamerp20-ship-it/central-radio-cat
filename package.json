@@ -1,0 +1,21 @@
+{
+  "name": "central-radio-cat-desktop",
+  "version": "1.2.0",
+  "description": "Aplicación de escritorio de CENTRAL RADIO CAT con PTT global configurable",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:mac": "electron-builder --mac --arm64",
+    "build:win": "electron-builder --win --x64"
+  },
+  "dependencies": { "uiohook-napi": "^1.5.4" },
+  "devDependencies": { "electron": "^35.0.0", "electron-builder": "^26.0.12" },
+  "build": {
+    "appId": "cat.centralradio.desktop",
+    "productName": "CENTRAL RADIO CAT",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "settings.html", "package.json"],
+    "mac": { "target": ["dmg", "zip"], "category": "public.app-category.utilities" },
+    "win": { "target": ["nsis", "portable"] }
+  }
+}
