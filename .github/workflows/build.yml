@@ -12,8 +12,8 @@ jobs:
     strategy:
       matrix:
         include:
-          - os: macos-14
-            name: macOS
+          - os: macos-15
+            name: macOS-M1
           - os: windows-latest
             name: Windows
 
@@ -21,25 +21,24 @@ jobs:
 
     steps:
       - name: Descargar código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Instalar Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
-          cache: npm
 
       - name: Instalar dependencias
         run: npm install
 
       - name: Compilar aplicación
+        shell: bash
         run: |
           if [ "$RUNNER_OS" = "Windows" ]; then
             npm run build:win
           else
             npm run build:mac
           fi
-        shell: bash
 
       - name: Guardar instaladores
         uses: actions/upload-artifact@v4
