@@ -10,6 +10,7 @@ on:
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         include:
           - os: macos-15
@@ -35,9 +36,9 @@ jobs:
         shell: bash
         run: |
           if [ "$RUNNER_OS" = "Windows" ]; then
-            npm run build:win
+            npm run build:win -- --publish never
           else
-            npm run build:mac
+            npm run build:mac -- --publish never
           fi
 
       - name: Guardar instaladores
